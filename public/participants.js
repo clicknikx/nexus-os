@@ -16,7 +16,7 @@ export function withHandles(team) {
     if (member.handle) return { ...member };
     const model = member.model.split("/").at(-1);
     const family = model.match(
-      /(?:^|[-_.])(mythos|fable|opus|sonnet|haiku|gemini|astra|sol|soul|terra|luna)(?:$|[-_.])/i,
+      /(?:^|[-_.])(opus|sonnet|haiku|gemini|astra|sol|soul|terra|luna)(?:$|[-_.])/i,
     )?.[1];
     let base =
       (family || model)
