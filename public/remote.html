@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-mode="jarvis">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#091415">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/remote.css">
+    <title>Nexus OS · Phone remote</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to controls</a>
+    <div class="frame">
+      <header class="top">
+        <div class="wordmark"><img src="/mark.svg" width="33" height="33" alt="">Nexus <b>OS</b></div>
+        <span class="link-state" id="link-state" role="status">Connecting</span>
+      </header>
+      <main id="main">
+        <section id="pair-panel" aria-labelledby="pair-title">
+          <div class="signal-field" aria-hidden="true"><div class="beacon"><i></i><i></i><i></i><b></b></div></div>
+          <div class="pair-body">
+            <p class="eyebrow">Phone remote</p>
+            <h1 id="pair-title">Pair with<br>your desktop<span>.</span></h1>
+            <p class="intro">Open Phone remote on your Nexus desktop and enter its pairing code here.</p>
+            <form id="pair-form">
+              <label for="pair-code">Pairing code</label>
+              <input id="pair-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" required>
+              <button class="primary" id="pair-button" disabled>Pair device <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="notice" id="pair-notice" role="status"></p>
+            <details class="help"><summary>Connection help</summary><p>Connect both devices to the same trusted Wi-Fi network. Open the address shown on your desktop, then use a fresh eight-digit code. Keep Nexus running on your desktop.</p></details>
+          </div>
+        </section>
+        <section id="console" hidden aria-labelledby="console-title">
+          <div class="deck-head"><div><p class="eyebrow">Phone remote</p><h1 id="console-title">Desktop link<span>.</span></h1></div><div class="mini-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <fieldset class="mode-control"><legend>Desktop mode</legend><div class="switch">
+            <button type="button" data-mode="jarvis" aria-pressed="false"><i aria-hidden="true"></i>Jarvis</button>
+            <button type="button" data-mode="ultron" aria-pressed="false"><i aria-hidden="true"></i>Ultron</button>
+          </div></fieldset>
+          <label class="field">Project<select id="project"></select></label>
+          <nav class="views" aria-label="Project view">
+            <button type="button" id="chat-view" aria-pressed="true">Chats</button>
+            <button type="button" id="mission-view" aria-pressed="false">Missions</button>
+          </nav>
+          <p class="notice" role="status" id="notice"></p>
+          <section id="chat-panel" aria-label="Chat">
+            <label class="field">Chat<select id="chat"></select></label>
+            <p class="empty" id="chat-empty">Start a chat in this project on your desktop to use it here.</p>
+            <div id="thread" hidden>
+              <div id="messages" tabindex="0" aria-label="Chat history"></div>
+              <form id="message-form">
+                <label for="message">Message</label>
+                <textarea id="message" rows="2" placeholder="Write to your team…" maxlength="64000" required></textarea>
+                <div class="composer-actions">
+                  <button type="button" class="quiet" id="mentions" aria-expanded="false" aria-controls="mention-list">@ Mention</button>
+                  <button type="button" class="quiet" id="stop" hidden>Stop reply</button>
+                  <button class="primary" id="send">Send <span aria-hidden="true">↑</span></button>
+                </div>
+                <div id="mention-list" aria-label="Mention a teammate" hidden></div>
+              </form>
+            </div>
+          </section>
+          <section id="mission-panel" aria-label="Mission progress" hidden>
+            <label class="field">Mission<select id="mission"></select></label>
+            <div id="mission-detail"></div>
+            <button type="button" class="quiet" id="mission-stop" hidden>Stop mission</button>
+          </section>
+          <footer><button type="button" class="quiet" id="disconnect">Disconnect device</button></footer>
+        </section>
+        <noscript><p class="notice">Enable JavaScript in this browser to pair with your desktop.</p></noscript>
+      </main>
+    </div>
+    <script type="module" src="/remote.js"></script>
+  </body>
+</html>

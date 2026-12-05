@@ -1,0 +1,31 @@
+{
+  "name": "nexus-os",
+  "version": "1.0.0",
+  "description": "Local-first multi-model AI workspace with coordinated agent teams, DeepSeek Harness coding missions, hardened Linux Docker verification, voice I/O, and QR-paired mobile control.",
+  "license": "MIT",
+  "author": "Nikunj Pasricha",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clicknikx/nexus-os.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-agent-loop": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-projection": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.1",
+    "qrcode": "1.5.4"
+  }
+}

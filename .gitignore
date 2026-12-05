@@ -1,0 +1,7 @@
+.nexus/
+node_modules/
+.env
+.env.*
+*.log
+*.db
+*.db-*
